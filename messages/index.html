@@ -428,6 +428,25 @@
         color: var(--accent);
       }
       .react-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .msg-actions {
+        display: flex;
+        margin-top: 5px;
+      }
+      .msg.mine .msg-actions { justify-content: flex-end; }
+      .msg-actions .delete-btn {
+        padding: 3px 9px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink-faint);
+        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+      .msg-actions .delete-btn:hover { color: var(--error-ink); }
+      .msg-actions .delete-btn.confirming {
+        color: var(--error-ink);
+        font-weight: 700;
+      }
 
       .composer {
         flex: 0 0 auto;
@@ -831,6 +850,9 @@
         // latest message data for it (kept fresh by child_changed).
         var reactionRows = {};
         var messageCache = {};
+        // key -> the whole message row element, so a deleted message can
+        // be taken off the board the moment it disappears.
+        var messageRows = {};
 
         // The two reactions on the board: like and heart.
         var REACT_TYPES = [
@@ -935,6 +957,22 @@
           messageCache[key] = msg;
           renderReactions(key, msg);
 
+          // Delete: Dad can delete any message, Lorelai her own.
+          // Two taps to confirm, so a stray tap can't wipe a message.
+          if (isMine || myName === "Dad") {
+            var actionsRow = document.createElement("div");
+            actionsRow.className = "msg-actions";
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "delete-btn";
+            delBtn.textContent = "Delete";
+            delBtn.setAttribute("aria-label", "Delete this message");
+            delBtn.addEventListener("click", function () { requestDelete(key, delBtn); });
+            actionsRow.appendChild(delBtn);
+            row.appendChild(actionsRow);
+          }
+
+          messageRows[key] = row;
           messagesEl.appendChild(row);
           scrollToBottom();
         }
@@ -985,10 +1023,57 @@
           }
         }
 
+        // Delete a message: first tap arms it ("Tap again to delete"),
+        // second tap removes it from the board. The confirm resets
+        // after a few seconds, and a failed delete says so under the
+        // composer instead of silently leaving the message there.
+        function requestDelete(key, btn) {
+          if (!messagesRef) return;
+          if (btn.dataset.confirming) {
+            btn.disabled = true;
+            btn.textContent = "Deleting…";
+            messagesRef.child(key).remove().catch(function () {
+              btn.disabled = false;
+              delete btn.dataset.confirming;
+              btn.classList.remove("confirming");
+              btn.textContent = "Delete";
+              showSendError("That message couldn’t be deleted. Check your connection and try again.");
+            });
+            return;
+          }
+          btn.dataset.confirming = "1";
+          btn.classList.add("confirming");
+          btn.textContent = "Tap again to delete";
+          setTimeout(function () {
+            if (btn.isConnected) {
+              delete btn.dataset.confirming;
+              btn.classList.remove("confirming");
+              btn.textContent = "Delete";
+            }
+          }, 4000);
+        }
+
+        // Called by the child_removed listener: take the message off
+        // the board the moment it disappears, on both sides.
+        function removeMessageFromList(key) {
+          var row = messageRows[key];
+          if (row) row.remove();
+          delete messageRows[key];
+          delete reactionRows[key];
+          delete messageCache[key];
+          delete seenKeys[key];
+          if (!messagesEl.querySelector(".msg") && !document.getElementById("emptyState")) {
+            renderEmptyState();
+          }
+        }
+
         function subscribeToMessages() {
           if (subscribed) return;
           subscribed = true;
           seenKeys = {};
+          messageRows = {};
+          reactionRows = {};
+          messageCache = {};
           messagesEl.innerHTML = "";
           var loading = document.createElement("div");
           loading.className = "loading-state";
@@ -1012,6 +1097,10 @@
             var msg = snapshot.val() || {};
             messageCache[snapshot.key] = msg;
             renderReactions(snapshot.key, msg);
+          });
+          // A deleted message disappears live on both sides.
+          messagesQuery.on("child_removed", function (snapshot) {
+            removeMessageFromList(snapshot.key);
           });
           // If the board is empty, the loading note gives way to the empty state.
           messagesRef.once("value").then(function (snapshot) {
