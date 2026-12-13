@@ -1,0 +1,13 @@
+{
+  "name": "CALE NerdMiner — IdeaSpark Edition",
+  "version": "1.8.3ai",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "NerdminerV2idea_factory_v1.8.3ai.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
