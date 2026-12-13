@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>IdeaSpark NerdMiner Firmware Download — CALE NerdMiner™ | IAmChrisJalbert</title>
+    <title>NerdMiner v2 IdeaSpark Firmware Download — CALE NerdMiner™ | IAmChrisJalbert</title>
 
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <meta name="description" content="Free NerdMiner firmware for the IdeaSpark ESP32 board (1.9 inch ST7789 display). Solo Bitcoin miner by IAmChrisJalbert / CALE — flash it, enter your own BTC address, no baked-in wallet.">
-    <meta name="keywords" content="IAmChrisJalbert, CALE, NerdMiner, IdeaSpark, ESP32 miner, solo Bitcoin miner, NerdMiner firmware download, IdeaSpark ESP32, ST7789">
+    <meta name="description" content="Download NerdMiner v2 firmware for the IdeaSpark ESP32 board (1.9 inch ST7789 display). CALE NerdMiner solo Bitcoin miner by IAmChrisJalbert — flash it, enter your own BTC address, no baked-in wallet.">
+    <meta name="keywords" content="IAmChrisJalbert, CALE, NerdMiner, NerdMiner v2, NerdMiner V2 download, NerdMiner firmware, IdeaSpark, IdeaSpark NerdMiner, ESP32 miner, solo Bitcoin miner, flash NerdMiner, NerdMiner setup, ST7789">
     <meta name="author" content="IAmChrisJalbert">
 
     <link rel="canonical" href="https://iamchrisjalbert.com/cale-nerdminer.html">
@@ -45,6 +45,16 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is CALE NerdMiner the same as NerdMiner v2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a NerdMiner v2 build for the IdeaSpark ESP32 board, which has no official NerdMiner release. Same Stratum solo miner, with IdeaSpark display support, CALE screens, and a POOL screen showing your live pool and wallet." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I download NerdMiner v2 firmware for the IdeaSpark board?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At iamchrisjalbert.com/cale-nerdminer.html — free factory and firmware images by IAmChrisJalbert, with no baked-in wallet address." }
+    },
     {
       "@type": "Question",
       "name": "How do I flash NerdMiner firmware on the IdeaSpark ESP32 board?",
@@ -103,7 +113,7 @@
         <span class="text-[10px] font-black text-slate-600 tracking-widest italic uppercase">Firmware · ESP32 · Solo Mining ⚓</span>
         <img src="images/nerdminer-icon.svg" alt="CALE NerdMiner™" class="w-24 h-24 rounded-3xl mx-auto border border-white/10 object-cover">
         <h1 class="text-5xl md:text-6xl font-black text-white italic tracking-tighter leading-none">CALE <span class="text-blue-500">NerdMiner™</span></h1>
-        <p class="text-lg text-slate-400 italic">IdeaSpark Edition</p>
+        <p class="text-lg text-slate-400 italic">IdeaSpark Edition — NerdMiner v2 for the IdeaSpark ESP32 board</p>
         <p class="text-xl text-blue-400 font-semibold italic">Your board. Your wallet. Your block.™</p>
         <p class="text-sm text-slate-500">by <strong class="text-slate-300">IAmChrisJalbert</strong> · CALE™ · Gloucester, MA</p>
     </header>
@@ -111,7 +121,8 @@
     <main class="max-w-4xl mx-auto px-6 pb-24 space-y-16 w-full">
 
         <section class="space-y-4 text-slate-400 leading-relaxed">
-            <p>Solo Bitcoin miner firmware built for the <strong class="text-slate-200">IdeaSpark ESP32 board with the 1.9" ST7789 display</strong> (170×320). Flash it, point it at a solo pool with your own BTC address, and it mines — roughly <strong class="text-slate-200">345 KH/s</strong> on this board.</p>
+            <p>A <strong class="text-slate-200">NerdMiner v2</strong> build made for the <strong class="text-slate-200">IdeaSpark ESP32 board with the 1.9" ST7789 display</strong> (170×320) — the board that doesn't have an official NerdMiner release. Solo Bitcoin miner firmware: flash it, point it at a solo pool with your own BTC address, and it mines — roughly <strong class="text-slate-200">345 KH/s</strong> on this board.</p>
+            
             <p>You're not going to get rich. You are going to have a tiny miner on your desk that might, one day, hit a block.</p>
         </section>
 
@@ -170,6 +181,8 @@ esptool.py --chip esp32 --port COMx write_flash 0x10000 NerdminerV2idea_firmware
         <section>
             <h2 class="text-3xl font-black text-white italic tracking-tighter uppercase mb-8">IdeaSpark NerdMiner <span class="text-blue-500/50">FAQ</span></h2>
             <ul class="space-y-4 text-slate-400 leading-relaxed list-disc pl-6">
+                <li><strong class="text-slate-200">Is this NerdMiner v2?</strong> It's a NerdMiner v2 build for the IdeaSpark board, which has no official release — same Stratum solo miner, with IdeaSpark display support, CALE™ screens, and a POOL screen that shows your live pool and wallet.</li>
+                <li><strong class="text-slate-200">Where do I download NerdMiner v2 firmware for the IdeaSpark?</strong> Right here — the factory and firmware images at the top of this page. Free, no baked-in wallet.</li>
                 <li><strong class="text-slate-200">How do I flash the IdeaSpark board?</strong> Download the factory image above and write it at offset <code class="text-blue-400">0x0</code> with esptool or any ESP32 flasher. Updating an already-running board? Use the firmware image at <code class="text-blue-400">0x10000</code> to keep your settings.</li>
                 <li><strong class="text-slate-200">Does it mine to someone else's wallet?</strong> No — there is no baked-in address. It only mines to the BTC address you enter, and the POOL screen proves it on the display.</li>
                 <li><strong class="text-slate-200">How fast is it?</strong> About 345 KH/s. It's a lottery miner: if it ever finds a block, the whole reward is yours.</li>
