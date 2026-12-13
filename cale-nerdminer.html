@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>NerdMiner v2 IdeaSpark Firmware Download — CALE NerdMiner™ | IAmChrisJalbert</title>
+    <title>Flash NerdMiner v2 Online — IdeaSpark Web Flasher | CALE NerdMiner™</title>
 
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <meta name="description" content="Download NerdMiner v2 firmware for the IdeaSpark ESP32 board (1.9 inch ST7789 display). CALE NerdMiner solo Bitcoin miner by IAmChrisJalbert — flash it, enter your own BTC address, no baked-in wallet.">
-    <meta name="keywords" content="IAmChrisJalbert, CALE, NerdMiner, NerdMiner v2, NerdMiner V2 download, NerdMiner firmware, IdeaSpark, IdeaSpark NerdMiner, ESP32 miner, solo Bitcoin miner, flash NerdMiner, NerdMiner setup, ST7789">
+    <meta name="description" content="Flash NerdMiner v2 to the IdeaSpark ESP32 board right from your browser — no downloads, no tools to install. CALE NerdMiner solo Bitcoin miner by IAmChrisJalbert. Enter your own BTC address, no baked-in wallet.">
+    <meta name="keywords" content="IAmChrisJalbert, CALE, NerdMiner, NerdMiner v2, flash NerdMiner, NerdMiner web flasher, flash NerdMiner online, NerdMiner flasher, ESP32 web flasher, flash ESP32 miner, IdeaSpark, IdeaSpark NerdMiner, flash IdeaSpark, ESP32 miner, solo Bitcoin miner, NerdMiner setup, ST7789">
     <meta name="author" content="IAmChrisJalbert">
 
     <link rel="canonical" href="https://iamchrisjalbert.com/cale-nerdminer.html">
@@ -45,6 +45,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I flash NerdMiner online from my browser?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open iamchrisjalbert.com/cale-nerdminer.html in Chrome or Edge, plug the IdeaSpark ESP32 board in with a USB data cable, click the Flash CALE NerdMiner button, and select the board's serial port. The web flasher installs the firmware directly — no downloads or tools needed." }
+    },
     {
       "@type": "Question",
       "name": "Is CALE NerdMiner the same as NerdMiner v2?",
@@ -114,7 +119,7 @@
         <span class="text-[10px] font-black text-slate-600 tracking-widest italic uppercase">Firmware · ESP32 · Solo Mining ⚓</span>
         <img src="images/nerdminer-icon.svg" alt="CALE NerdMiner™" class="w-24 h-24 rounded-3xl mx-auto border border-white/10 object-cover">
         <h1 class="text-5xl md:text-6xl font-black text-white italic tracking-tighter leading-none">CALE <span class="text-blue-500">NerdMiner™</span></h1>
-        <p class="text-lg text-slate-400 italic">IdeaSpark Edition — NerdMiner v2 for the IdeaSpark ESP32 board</p>
+        <p class="text-lg text-slate-400 italic">IdeaSpark Edition — flash NerdMiner v2 to the IdeaSpark ESP32 board, right from your browser</p>
         <p class="text-xl text-blue-400 font-semibold italic">Your board. Your wallet. Your block.™</p>
         <p class="text-sm text-slate-500">by <strong class="text-slate-300">IAmChrisJalbert</strong> · CALE™ · Gloucester, MA</p>
     </header>
@@ -194,6 +199,7 @@ esptool.py --chip esp32 --port COMx write_flash 0x10000 NerdminerV2idea_firmware
         <section>
             <h2 class="text-3xl font-black text-white italic tracking-tighter uppercase mb-8">IdeaSpark NerdMiner <span class="text-blue-500/50">FAQ</span></h2>
             <ul class="space-y-4 text-slate-400 leading-relaxed list-disc pl-6">
+                <li><strong class="text-slate-200">Can I flash NerdMiner from my browser?</strong> Yes — plug the IdeaSpark board in with a USB data cable, hit the Flash button at the top of this page in Chrome or Edge, and pick the board's port. No downloads, no esptool, nothing to install.</li>
                 <li><strong class="text-slate-200">Is this NerdMiner v2?</strong> It's a NerdMiner v2 build for the IdeaSpark board, which has no official release — same Stratum solo miner, with IdeaSpark display support, CALE™ screens, and a POOL screen that shows your live pool and wallet.</li>
                 <li><strong class="text-slate-200">Where do I download NerdMiner v2 firmware for the IdeaSpark?</strong> Right here — the factory and firmware images at the top of this page. Free, no baked-in wallet.</li>
                 <li><strong class="text-slate-200">How do I flash the IdeaSpark board?</strong> Download the factory image above and write it at offset <code class="text-blue-400">0x0</code> with esptool or any ESP32 flasher. Updating an already-running board? Use the firmware image at <code class="text-blue-400">0x10000</code> to keep your settings.</li>
