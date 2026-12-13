@@ -78,7 +78,7 @@
     {
       "@type": "Question",
       "name": "How do I set up the miner after flashing?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Power the board and connect to the NerdMinerAP WiFi access point. In the setup portal (192.168.4.1), enter your WiFi, a solo pool and port such as public-pool.io port 21496, and your own BTC address. Save and the board reboots and starts mining." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Power the board and connect to the NerdMinerAP WiFi access point (password MineYourCoins). In the setup portal (192.168.4.1), enter your WiFi, a solo pool and port such as public-pool.io port 21496, and your own BTC address. Save and the board reboots and starts mining." }
     }
   ]
 }
@@ -189,7 +189,7 @@ esptool.py --chip esp32 --port COMx write_flash 0x10000 NerdminerV2idea_firmware
         <section>
             <h2 class="text-3xl font-black text-white italic tracking-tighter uppercase mb-8">First Boot <span class="text-blue-500/50">Setup</span></h2>
             <ul class="space-y-4 text-slate-400 leading-relaxed list-disc pl-6">
-                <li>Power the board. It starts a WiFi access point named <code class="text-blue-400">NerdMinerAP</code>.</li>
+                <li>Power the board. It starts a WiFi access point named <code class="text-blue-400">NerdMinerAP</code> — password <code class="text-blue-400">MineYourCoins</code>.</li>
                 <li>Connect to it — a setup portal opens. If it doesn't, browse to <code class="text-blue-400">192.168.4.1</code>.</li>
                 <li>Enter your WiFi, your solo pool and port (for example <code class="text-blue-400">public-pool.io</code>, port <code class="text-blue-400">21496</code>), and <strong class="text-slate-200">your own BTC address</strong>.</li>
                 <li>Save. The board reboots, connects, and starts mining. Check the POOL screen to confirm it's mining to you.</li>
