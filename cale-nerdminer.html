@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALE NerdMiner™ — IdeaSpark Edition | Christopher Jalbert</title>
+<meta name="description" content="Solo Bitcoin miner firmware for the IdeaSpark ESP32 board with 1.9 inch ST7789 display. CALE NerdMiner IdeaSpark Edition by Christopher Jalbert — free download, no baked-in wallet.">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --panel: #161a20;
+    --panel2: #1c2129;
+    --text: #e8eaed;
+    --muted: #9aa3ad;
+    --accent: #f7931a;
+    --accent2: #ffb454;
+    --line: #262c36;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; border-bottom: 1px solid var(--line); margin-bottom: 48px;
+  }
+  header.site .brand { font-weight: 800; letter-spacing: .04em; }
+  header.site .brand span { color: var(--accent); }
+  header.site a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  header.site a:hover { color: var(--text); }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; margin-bottom: 12px; }
+  h1 { font-size: 2.6rem; line-height: 1.12; margin-bottom: 10px; }
+  .tagline { font-size: 1.25rem; color: var(--accent2); font-weight: 600; margin-bottom: 8px; }
+  .byline { color: var(--muted); margin-bottom: 32px; }
+  .byline strong { color: var(--text); }
+  p { margin-bottom: 16px; color: #cfd4da; }
+  h2 { font-size: 1.45rem; margin: 40px 0 14px; }
+  .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 8px; }
+  @media (max-width: 620px) { .downloads { grid-template-columns: 1fr; } h1 { font-size: 2.1rem; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { font-size: .92rem; color: var(--muted); margin-bottom: 16px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #14100a; font-weight: 700;
+    padding: 11px 18px; border-radius: 9px; text-decoration: none; font-size: .95rem;
+  }
+  .btn:hover { background: var(--accent2); }
+  .btn.ghost { background: transparent; color: var(--accent2); border: 1px solid var(--accent); }
+  .btn.ghost:hover { background: rgba(247,147,26,.12); }
+  .meta { font-size: .82rem; color: var(--muted); margin-top: 10px; word-break: break-all; }
+  ul { margin: 0 0 16px 20px; color: #cfd4da; }
+  li { margin-bottom: 8px; }
+  code {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+    padding: 1px 6px; font-size: .9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; overflow-x: auto; margin-bottom: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem; color: #d7dce2;
+  }
+  .callout {
+    background: linear-gradient(180deg, rgba(247,147,26,.10), rgba(247,147,26,.04));
+    border: 1px solid rgba(247,147,26,.45); border-radius: 14px; padding: 20px 22px; margin: 28px 0;
+  }
+  .callout strong { color: var(--accent2); }
+  .callout p:last-child { margin-bottom: 0; }
+  .credits { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .credits p:last-child { margin-bottom: 0; }
+  a { color: var(--accent2); }
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">CALE<span>™</span> · IAmChrisJalbert</div>
+    <a href="/">← iamchrisjalbert.com</a>
+  </header>
+
+  <div class="kicker">Firmware · ESP32 · Solo Mining</div>
+  <h1>CALE NerdMiner™<br>IdeaSpark Edition</h1>
+  <div class="tagline">Your board. Your wallet. Your block.™</div>
+  <p class="byline">by <strong>Christopher Jalbert</strong> · CALE™ · Gloucester, MA</p>
+
+  <p>Solo Bitcoin miner firmware built for the <strong>IdeaSpark ESP32 board with the 1.9" ST7789 display</strong> (170×320). Flash it, point it at a solo pool with your own BTC address, and it mines — roughly <strong>345 KH/s</strong> on this board.</p>
+  <p>You're not going to get rich. You are going to have a tiny miner on your desk that might, one day, hit a block.</p>
+
+  <div class="downloads">
+    <div class="card">
+      <h3>Factory image — fresh install</h3>
+      <p>Full firmware for a new board. Flash at offset <code>0x0</code>.</p>
+      <a class="btn" href="nerdminer/NerdminerV2idea_factory_v1.8.3ai.bin" download>Download factory .bin</a>
+      <div class="meta">v1.8.3ai · 1.47 MB · NerdminerV2idea_factory_v1.8.3ai.bin</div>
+    </div>
+    <div class="card">
+      <h3>Firmware image — update</h3>
+      <p>Already running it? Update at offset <code>0x10000</code> and keep your saved WiFi and pool settings.</p>
+      <a class="btn ghost" href="nerdminer/NerdminerV2idea_firmware_v1.8.3ai.bin" download>Download firmware .bin</a>
+      <div class="meta">v1.8.3ai · 1.41 MB · NerdminerV2idea_firmware_v1.8.3ai.bin</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>No baked-in wallet.</strong> Some builds floating around quietly credit someone else's address if you don't change it. This one doesn't. The default wallet is a placeholder, the board only mines to the address <em>you</em> enter in setup — and the POOL screen shows exactly which pool and wallet it's mining to, right on the display, so you can verify it at a glance.</p>
+  </div>
+
+  <h2>What's different in this build</h2>
+  <ul>
+    <li><strong>IdeaSpark board support</strong> — display driver and pinout for the IdeaSpark 1.9" ST7789 board, which doesn't have an official build</li>
+    <li><strong>CALE™ boot and miner screens</strong> — custom branding and layout for the 170×320 display</li>
+    <li><strong>POOL screen</strong> — cycles in with the miner screen and shows the live pool, port, and wallet the board is actually mining to</li>
+  </ul>
+
+  <h2>Flashing</h2>
+  <p>With esptool (replace <code>COMx</code> with your board's port):</p>
+  <pre># Fresh install
+esptool.py --chip esp32 --port COMx write_flash 0x0 NerdminerV2idea_factory_v1.8.3ai.bin
+
+# Update (keeps your settings)
+esptool.py --chip esp32 --port COMx write_flash 0x10000 NerdminerV2idea_firmware_v1.8.3ai.bin</pre>
+  <p>Any ESP32 flashing tool that lets you pick a file and an offset works the same way.</p>
+
+  <h2>First boot setup</h2>
+  <ul>
+    <li>Power the board. It starts a WiFi access point named <code>NerdMinerAP</code>.</li>
+    <li>Connect to it — a setup portal opens. If it doesn't, browse to <code>192.168.4.1</code>.</li>
+    <li>Enter your WiFi, your solo pool and port (for example <code>public-pool.io</code>, port <code>21496</code>), and <strong>your own BTC address</strong>.</li>
+    <li>Save. The board reboots, connects, and starts mining. Check the POOL screen to confirm it's mining to you.</li>
+  </ul>
+
+  <h2>Credits</h2>
+  <div class="credits">
+    <p><strong>CALE NerdMiner™ — IdeaSpark Edition</strong> is by <strong>Christopher Jalbert</strong> (CALE™): IdeaSpark board support, the CALE screens, and the POOL screen.</p>
+    <p>It's a modified version of <a href="https://github.com/BitMaker-hub/NerdMiner_v2">NerdMiner_v2</a> by BitMaker-hub — the Stratum miner, config portal, and most of the firmware are theirs, and this build wouldn't exist without it. Released under the MIT License; original copyright Bitmaker, IdeaSpark support and modifications copyright Christopher Jalbert.</p>
+  </div>
+
+  <footer>
+    <div>© 2026 Christopher Jalbert · CALE™</div>
+    <div><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
