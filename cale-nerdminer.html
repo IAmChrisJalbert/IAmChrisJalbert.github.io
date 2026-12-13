@@ -3,8 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CALE NerdMiner™ — IdeaSpark Edition | Christopher Jalbert</title>
-<meta name="description" content="Solo Bitcoin miner firmware for the IdeaSpark ESP32 board with 1.9 inch ST7789 display. CALE NerdMiner IdeaSpark Edition by Christopher Jalbert — free download, no baked-in wallet.">
+<title>IdeaSpark NerdMiner Firmware Download — CALE NerdMiner™ | Christopher Jalbert</title>
+<meta name="description" content="Free NerdMiner firmware for the IdeaSpark ESP32 board (1.9 inch ST7789 display). Solo Bitcoin miner by Christopher Jalbert / CALE — flash it, enter your own BTC address, no baked-in wallet.">
+<link rel="canonical" href="https://iamchrisjalbert.com/cale-nerdminer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CALE NerdMiner™ — IdeaSpark Edition">
+<meta property="og:description" content="Solo Bitcoin miner firmware for the IdeaSpark ESP32 board. Your board. Your wallet. Your block.™ Free download by Christopher Jalbert.">
+<meta property="og:url" content="https://iamchrisjalbert.com/cale-nerdminer.html">
+<meta property="og:site_name" content="IAmChrisJalbert">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CALE NerdMiner™ — IdeaSpark Edition">
+<meta name="twitter:description" content="Solo Bitcoin miner firmware for the IdeaSpark ESP32 board. Free download, no baked-in wallet.">
+<meta name="author" content="Christopher Jalbert">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1387580026325751" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CALE NerdMiner — IdeaSpark Edition",
+  "operatingSystem": "ESP32",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.8.3ai",
+  "description": "Solo Bitcoin miner firmware for the IdeaSpark ESP32 board with 1.9 inch ST7789 display. No baked-in wallet — mines to the BTC address you enter in setup.",
+  "url": "https://iamchrisjalbert.com/cale-nerdminer.html",
+  "downloadUrl": "https://iamchrisjalbert.com/nerdminer/NerdminerV2idea_factory_v1.8.3ai.bin",
+  "author": { "@type": "Person", "name": "Christopher Jalbert", "url": "https://iamchrisjalbert.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I flash NerdMiner firmware on the IdeaSpark ESP32 board?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Download the factory .bin and flash it at offset 0x0 with esptool or any ESP32 flashing tool: esptool.py --chip esp32 --port COMx write_flash 0x0 NerdminerV2idea_factory_v1.8.3ai.bin. For updates, flash the firmware .bin at 0x10000 to keep your saved settings." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CALE NerdMiner mine to someone else's wallet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no baked-in wallet address. The board only mines to the BTC address you enter in the setup portal, and the POOL screen shows the live pool and wallet so you can verify it on the display." }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast does the IdeaSpark board mine?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Roughly 345 KH/s solo mining Bitcoin over Stratum. It is a lottery miner — if it ever finds a block, the full block reward goes to your address." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I set up the miner after flashing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Power the board and connect to the NerdMinerAP WiFi access point. In the setup portal (192.168.4.1), enter your WiFi, a solo pool and port such as public-pool.io port 21496, and your own BTC address. Save and the board reboots and starts mining." }
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #0d0f12;
@@ -139,6 +194,14 @@ esptool.py --chip esp32 --port COMx write_flash 0x10000 NerdminerV2idea_firmware
     <li>Connect to it — a setup portal opens. If it doesn't, browse to <code>192.168.4.1</code>.</li>
     <li>Enter your WiFi, your solo pool and port (for example <code>public-pool.io</code>, port <code>21496</code>), and <strong>your own BTC address</strong>.</li>
     <li>Save. The board reboots, connects, and starts mining. Check the POOL screen to confirm it's mining to you.</li>
+  </ul>
+
+  <h2>IdeaSpark NerdMiner FAQ</h2>
+  <ul>
+    <li><strong>How do I flash the IdeaSpark board?</strong> Download the factory image above and write it at offset <code>0x0</code> with esptool or any ESP32 flasher. Updating an already-running board? Use the firmware image at <code>0x10000</code> to keep your settings.</li>
+    <li><strong>Does it mine to someone else's wallet?</strong> No — there is no baked-in address. It only mines to the BTC address you enter, and the POOL screen proves it on the display.</li>
+    <li><strong>How fast is it?</strong> About 345 KH/s. It's a lottery miner: if it ever finds a block, the whole reward is yours.</li>
+    <li><strong>Which pool should I use?</strong> Any solo Stratum pool. <code>public-pool.io</code> port <code>21496</code> works out of the box.</li>
   </ul>
 
   <h2>Credits</h2>
